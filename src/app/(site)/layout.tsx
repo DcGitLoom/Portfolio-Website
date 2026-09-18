@@ -4,7 +4,7 @@ import { Nav } from "@/components/Nav";
 import { PulseGrid } from "@/components/PulseGrid";
 import { Footer } from "@/components/Footer";
 import { profile } from "@/lib/content";
-import "./globals.css";
+import "../globals.css";
 
 // Pairing recommended by the ui-ux-pro-max design system for portfolios.
 const archivo = Archivo({

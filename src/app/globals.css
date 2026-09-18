@@ -186,3 +186,60 @@ body {
   .marquee-track { animation: none; }
   .orbit-node { animation: none; }
 }
+
+/* --- Narrator Wali Kahani (/kahani) ----------------------------------- */
+
+/*
+  The story page is a separate product on the same domain, so it re-points the
+  token names above at a warm paper palette rather than introducing a second
+  colour vocabulary: every bg-surface / text-accent / border-border utility
+  inside .kahani resolves through these. `@theme inline` is what makes this
+  work — the utilities compile to var(--bg) rather than var(--color-bg), so a
+  scoped redefinition reaches them.
+
+  Same 60-30-10 split as the portfolio:
+    60% --bg      kraft-paper ground
+    30% --fg / surfaces   ink text, letter-coloured cards, borders
+    10% --accent  postal red — the CTA, the revenue figure, the active language
+*/
+.kahani {
+  --bg: #f5ede0;
+  --surface: #fffaf1;
+  --surface-2: #ece0cd;
+  --border: #ddcdb4;
+  --border-strong: #c6b191;
+  --fg: #2b211a;
+  --muted: #6f6152;
+  --accent: #b3261e;
+  --accent-dim: #8f1d17;
+  --on-accent: #fff8f0;
+
+  /* Latin first, then the script-specific faces: font-family falls through
+     per glyph, so one stack covers all three languages. */
+  --kahani-display: var(--font-fraunces), var(--font-tiro-hindi),
+    var(--font-serif-gujarati), Georgia, serif;
+  --kahani-body: var(--font-noto-devanagari), var(--font-noto-gujarati),
+    system-ui, sans-serif;
+
+  background: var(--bg);
+  font-family: var(--kahani-body);
+}
+
+.kahani-display {
+  font-family: var(--kahani-display);
+}
+
+/* The one piece of motion the page has: the write/voice panel revealed by
+   choosing a story format, and the confirmation that replaces the form.
+   `both` holds the final state, so the reduced-motion rule above — which
+   collapses the duration rather than removing the animation — still lands on
+   fully visible content. */
+.kahani-panel {
+  animation: reveal-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Safari renders a disclosure triangle through ::-webkit-details-marker,
+   which list-none does not reach. */
+.kahani summary::-webkit-details-marker {
+  display: none;
+}
