@@ -218,11 +218,16 @@ body {
      per glyph, so one stack covers all three languages. */
   --kahani-display: var(--font-fraunces), var(--font-tiro-hindi),
     var(--font-serif-gujarati), Georgia, serif;
-  --kahani-body: var(--font-noto-devanagari), var(--font-noto-gujarati),
-    system-ui, sans-serif;
 
   background: var(--bg);
-  font-family: var(--kahani-body);
+}
+
+/* The body stack, shared with the admin view — which keeps the portfolio's
+   dark palette but reads back stories written in all three scripts. */
+.kahani,
+.admin {
+  font-family: var(--font-noto-devanagari), var(--font-noto-gujarati),
+    system-ui, sans-serif;
 }
 
 .kahani-display {

@@ -1,16 +1,15 @@
 import { NextResponse } from "next/server";
+import { insertSubmission } from "@/lib/db";
 import { CATEGORIES, FORMATS, HANDLING, LANGS, channel, copy } from "@/lib/kahani";
 import type { Category, Handling, Lang, StoryFormat } from "@/lib/kahani";
 
 /**
- * Relays a story submission to the channel inbox, the same way /api/contact
- * relays a portfolio enquiry.
+ * Stores a story submission, then notifies the channel owner by email.
  *
- * The spec suggested Formspree because it assumed no backend was available.
- * This site already has one, with Resend wired up and a key in the
- * environment, so a second route reuses it rather than adding a third-party
- * dependency and another inbox to watch. Nothing about the page changes if
- * you later point `submit` at Formspree instead.
+ * The database is the record and the only place submissions are ever read
+ * back from — /admin, behind a single Google account. The email is a
+ * notification: if it fails the submission is still safely stored, so a dead
+ * Resend key must not cost a contributor their story.
  */
 
 const MAX_STORY = 20_000;
@@ -52,9 +51,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Missing or invalid fields." }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ error: "Email is not configured." }, { status: 500 });
+  try {
+    await insertSubmission({
+      lang,
+      format,
+      category,
+      handling,
+      name,
+      anonymous: body?.anonymous === true,
+      email,
+      story,
+    });
+  } catch {
+    // The form shows its "email it to us directly" fallback on a failure
+    // here, so nothing is silently dropped.
+    return NextResponse.json({ error: "Could not store the submission." }, { status: 502 });
   }
 
   // Labelled in English regardless of the submitter's language — this email is
@@ -70,20 +81,21 @@ export async function POST(req: Request) {
     `Reply to: ${email}`,
   ].join("\n");
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: `${channel.name} <onboarding@resend.dev>`,
-      to: channel.email,
-      reply_to: email,
-      subject: `Story submission (${lang}) — ${labels.categories[category]}`,
-      text: story ? `${summary}\n\n---\n\n${story}` : summary,
-    }),
-  });
-
-  if (!res.ok) {
-    return NextResponse.json({ error: "Failed to send." }, { status: 502 });
+  const apiKey = process.env.RESEND_API_KEY;
+  if (apiKey) {
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: `${channel.name} <onboarding@resend.dev>`,
+        to: channel.email,
+        reply_to: email,
+        subject: `Story submission (${lang}) — ${labels.categories[category]}`,
+        text: story ? `${summary}\n\n---\n\n${story}` : summary,
+      }),
+    }).catch(() => {
+      // Best effort. The submission is already stored and readable at /admin.
+    });
   }
 
   return NextResponse.json({ ok: true });
