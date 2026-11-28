@@ -187,6 +187,22 @@ export const education = [
 
 export const projects = [
   {
+    name: "HealthData Sentinel",
+    images: ["/sentinel-1.webp", "/sentinel-2.webp", "/sentinel-3.webp", "/sentinel-4.webp"],
+    tagline: "A health data quality monitor that scores multi-source data against CIHI's Information Quality Framework and reports what is wrong in plain language.",
+    stack: ["Python", "Streamlit", "DuckDB", "pandas", "Plotly"],
+    highlights: [
+      "20 executable checks mapped to CIHI's five quality dimensions, weighted by consequence rather than counted flat",
+      "19 annotated SQL queries covering anti-joins, window functions, and CTEs, written to be read as much as run",
+      "Control charts and z-scores that flag unusual months, with a seasonal view to test the chart's own assumptions",
+      "An error-injection toggle that corrupts a copy of the data so the checks can be watched catching it live",
+      "One-button PDF reporting that pairs every finding with a recommended action",
+    ],
+    href: "https://github.com/DcGitLoom/healthdata-sentinel",
+    year: "2026",
+    featured: true,
+  },
+  {
     name: "PCubed",
     images: ["/pcubed-1.webp", "/pcubed-2.webp", "/pcubed-3.webp", "/pcubed-4.webp"],
     tagline: "A full-stack replacement for a legacy archaeological database, delivered by a 13-person Agile team.",
