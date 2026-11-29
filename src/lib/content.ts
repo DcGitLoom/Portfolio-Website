@@ -198,8 +198,7 @@ export const projects = [
       "An error-injection toggle that corrupts a copy of the data so the checks can be watched catching it live",
       "One-button PDF reporting that pairs every finding with a recommended action",
     ],
-    // Source link intentionally absent until the repository is published; a
-    // "View source" button that 404s is worse than no button at all.
+    href: "https://github.com/DcGitLoom/healthdata-sentinel",
     year: "2026",
     featured: true,
   },
