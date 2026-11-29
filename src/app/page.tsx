@@ -230,7 +230,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="Selected work"
             title="Full-stack applications I have built."
-            lead="Three projects: one solo, two on Agile teams. Each description says what the system does and which parts I was responsible for."
+            lead="Solo builds and Agile team work. Each description says what the system does and which parts I was responsible for."
           />
         </Reveal>
         <div className={`mt-12 ${GRID} md:grid-cols-2 lg:grid-cols-3`}>
