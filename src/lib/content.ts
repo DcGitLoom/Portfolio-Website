@@ -203,6 +203,21 @@ export const projects = [
     featured: true,
   },
   {
+    name: "UPC Finder",
+    tagline: "Photograph an unlabelled product on a retail floor and get its barcode back, replacing a manual lookup that interrupted two people for every item.",
+    stack: ["Next.js", "TypeScript", "Gemini", "Claude", "Zod", "Upstash Redis"],
+    highlights: [
+      "The model never produces the code: it reads brand, name and size only, and the code itself comes from a product database",
+      "Every candidate is GS1 check-digit validated and has to match on brand, name and size before it is shown; a partial match returns a shortlist and a failed match returns nothing rather than a guess",
+      "Rejects 14-digit case and pallet codes as not shelf items, and 8-digit codes because EAN-8 and UPC-E validate differently",
+      "Gemini primary with a Claude fallback behind one provider interface, plus per-session rate limiting and a daily call cap",
+      "Produce resolved from the official IFPS PLU list, with unit tests, Playwright runs at 360px, and a 30-photo accuracy evaluation",
+    ],
+    href: "https://github.com/DcGitLoom/UPC-Finder",
+    year: "2026",
+    featured: true,
+  },
+  {
     name: "PCubed",
     images: ["/pcubed-1.webp", "/pcubed-2.webp", "/pcubed-3.webp", "/pcubed-4.webp"],
     tagline: "A full-stack replacement for a legacy archaeological database, delivered by a 13-person Agile team.",
